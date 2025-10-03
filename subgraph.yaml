@@ -1,26 +1,221 @@
-specVersion: 1.3.0
-indexerHints:
-  prune: auto
+specVersion: 1.0.0
 schema:
   file: ./schema.graphql
+
 dataSources:
-  - kind: ethereum
-    name: ERC1967Proxy
+  - kind: ethereum/contract
+    name: Matrix01
     network: matic
     source:
       address: "0xD6B4dc5D7e9716056c4ab18a15405E2d1E71ED8c"
-      abi: ERC1967Proxy
+      abi: Matrix
       startBlock: 76925718
     mapping:
       kind: ethereum/events
       apiVersion: 0.0.9
       language: wasm/assemblyscript
-      entities:
-        - Upgraded
+      entities: [MatrixEarning]
       abis:
-        - name: ERC1967Proxy
-          file: ./abis/ERC1967Proxy.json
+        - name: Matrix
+          file: ./abis/Matrix.json
       eventHandlers:
-        - event: Upgraded(indexed address)
-          handler: handleUpgraded
-      file: ./src/erc-1967-proxy.ts
+        - event: MatrixEarningsDetailed(indexed uint64,indexed address,indexed uint8,uint256)
+          handler: handleMatrixEarningsDetailed
+      file: ./src/mapping.ts
+
+  - kind: ethereum/contract
+    name: Matrix02
+    network: matic
+    source:
+      address: "0x7DE2199ae49122159F9267bE29eB0Eb4e248B3D7"
+      abi: Matrix
+      startBlock: 76925718
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.9
+      language: wasm/assemblyscript
+      entities: [MatrixEarning]
+      abis: [{ name: Matrix, file: ./abis/Matrix.json }]
+      eventHandlers:
+        - event: MatrixEarningsDetailed(indexed uint64,indexed address,indexed uint8,uint256)
+          handler: handleMatrixEarningsDetailed
+      file: ./src/mapping.ts
+
+  - kind: ethereum/contract
+    name: Matrix03
+    network: matic
+    source:
+      address: "0x310dDdBA7d2E414f0F2B42a83b3fE48C7c6f82Be"
+      abi: Matrix
+      startBlock: 76925718
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.9
+      language: wasm/assemblyscript
+      entities: [MatrixEarning]
+      abis: [{ name: Matrix, file: ./abis/Matrix.json }]
+      eventHandlers:
+        - event: MatrixEarningsDetailed(indexed uint64,indexed address,indexed uint8,uint256)
+          handler: handleMatrixEarningsDetailed
+      file: ./src/mapping.ts
+
+  - kind: ethereum/contract
+    name: Matrix04
+    network: matic
+    source:
+      address: "0x6FDC6c21317840a35c0eD5B7F479b6Cf71520964"
+      abi: Matrix
+      startBlock: 76925718
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.9
+      language: wasm/assemblyscript
+      entities: [MatrixEarning]
+      abis: [{ name: Matrix, file: ./abis/Matrix.json }]
+      eventHandlers:
+        - event: MatrixEarningsDetailed(indexed uint64,indexed address,indexed uint8,uint256)
+          handler: handleMatrixEarningsDetailed
+      file: ./src/mapping.ts
+
+  - kind: ethereum/contract
+    name: Matrix05
+    network: matic
+    source:
+      address: "0xe2194B22c4DF3ab4Bf82e8AA387cE3BBf975599D"
+      abi: Matrix
+      startBlock: 76925718
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.9
+      language: wasm/assemblyscript
+      entities: [MatrixEarning]
+      abis: [{ name: Matrix, file: ./abis/Matrix.json }]
+      eventHandlers:
+        - event: MatrixEarningsDetailed(indexed uint64,indexed address,indexed uint8,uint256)
+          handler: handleMatrixEarningsDetailed
+      file: ./src/mapping.ts
+
+  - kind: ethereum/contract
+    name: Matrix06
+    network: matic
+    source:
+      address: "0x69207DD7062D185e468080a0168D02A9Aee6Ce1a"
+      abi: Matrix
+      startBlock: 76925718
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.9
+      language: wasm/assemblyscript
+      entities: [MatrixEarning]
+      abis: [{ name: Matrix, file: ./abis/Matrix.json }]
+      eventHandlers:
+        - event: MatrixEarningsDetailed(indexed uint64,indexed address,indexed uint8,uint256)
+          handler: handleMatrixEarningsDetailed
+      file: ./src/mapping.ts
+
+  - kind: ethereum/contract
+    name: Matrix07
+    network: matic
+    source:
+      address: "0xFb200aAd17Ab1C86A880d97E1c7da36a9f94e0eC"
+      abi: Matrix
+      startBlock: 76925718
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.9
+      language: wasm/assemblyscript
+      entities: [MatrixEarning]
+      abis: [{ name: Matrix, file: ./abis/Matrix.json }]
+      eventHandlers:
+        - event: MatrixEarningsDetailed(indexed uint64,indexed address,indexed uint8,uint256)
+          handler: handleMatrixEarningsDetailed
+      file: ./src/mapping.ts
+
+  - kind: ethereum/contract
+    name: Matrix08
+    network: matic
+    source:
+      address: "0xb9c04D00be0e4f44Fbed311D49958a8daE864783"
+      abi: Matrix
+      startBlock: 76925718
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.9
+      language: wasm/assemblyscript
+      entities: [MatrixEarning]
+      abis: [{ name: Matrix, file: ./abis/Matrix.json }]
+      eventHandlers:
+        - event: MatrixEarningsDetailed(indexed uint64,indexed address,indexed uint8,uint256)
+          handler: handleMatrixEarningsDetailed
+      file: ./src/mapping.ts
+  - kind: ethereum/contract
+    name: Matrix09
+    network: matic
+    source:
+      address: "0x58F97Fb599Fc62498Ae17690F4Dea312E3419fA7"
+      abi: Matrix
+      startBlock: 76925718
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.9
+      language: wasm/assemblyscript
+      entities: [MatrixEarning]
+      abis: [{ name: Matrix, file: ./abis/Matrix.json }]
+      eventHandlers:
+        - event: MatrixEarningsDetailed(indexed uint64,indexed address,indexed uint8,uint256)
+          handler: handleMatrixEarningsDetailed
+      file: ./src/mapping.ts
+
+  - kind: ethereum/contract
+    name: Matrix10
+    network: matic
+    source:
+      address: "0xF7FCD4E1d7aB48d7e3Da6534045682F11366fcCc"
+      abi: Matrix
+      startBlock: 76925718
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.9
+      language: wasm/assemblyscript
+      entities: [MatrixEarning]
+      abis: [{ name: Matrix, file: ./abis/Matrix.json }]
+      eventHandlers:
+        - event: MatrixEarningsDetailed(indexed uint64,indexed address,indexed uint8,uint256)
+          handler: handleMatrixEarningsDetailed
+      file: ./src/mapping.ts
+
+  - kind: ethereum/contract
+    name: Matrix11
+    network: matic
+    source:
+      address: "0xf0FA6C7824e588D7e6c482de631Ee76888411FFB"
+      abi: Matrix
+      startBlock: 76925718
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.9
+      language: wasm/assemblyscript
+      entities: [MatrixEarning]
+      abis: [{ name: Matrix, file: ./abis/Matrix.json }]
+      eventHandlers:
+        - event: MatrixEarningsDetailed(indexed uint64,indexed address,indexed uint8,uint256)
+          handler: handleMatrixEarningsDetailed
+      file: ./src/mapping.ts
+
+  - kind: ethereum/contract
+    name: Matrix12
+    network: matic
+    source:
+      address: "0x7F77c3d74f27B2CC95D97F3535dd9d9A93d5a420"
+      abi: Matrix
+      startBlock: 76925718
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.9
+      language: wasm/assemblyscript
+      entities: [MatrixEarning]
+      abis: [{ name: Matrix, file: ./abis/Matrix.json }]
+      eventHandlers:
+        - event: MatrixEarningsDetailed(indexed uint64,indexed address,indexed uint8,uint256)
+          handler: handleMatrixEarningsDetailed
+      file: ./src/mapping.ts

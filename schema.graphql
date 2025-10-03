@@ -1,7 +1,12 @@
-type Upgraded @entity(immutable: true) {
-  id: Bytes!
-  implementation: Bytes! # address
+type MatrixEarning @entity(immutable: true) {
+  id: ID! # txHash-logIndex
+  contract: Bytes! # адрес источника (dataSource)
+  txHash: Bytes!
   blockNumber: BigInt!
   blockTimestamp: BigInt!
-  transactionHash: Bytes!
+
+  matrixId: BigInt! # uint64 -> BigInt
+  owner: Bytes! # address
+  slot: Int! # uint8 -> Int
+  amount: BigInt! # uint256
 }
